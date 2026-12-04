@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { Star } from "lucide-react";
-import type { Show } from "@/lib/bingebox-data";
+import type { Show } from "@/lib/tiviya-data";
 import { formatVotes } from "@/lib/format";
 import { useUserShowMap } from "@/lib/user-shows";
 import { useWatchProviders, PROVIDER_LOGO_BASE } from "@/lib/use-watch-providers";

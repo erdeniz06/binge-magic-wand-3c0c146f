@@ -37,7 +37,7 @@
 
 :root {
   --radius: 0.75rem;
-  /* BingeBox dark, premium, content-first */
+  /* TiViya dark, premium, content-first */
   --background: oklch(0.13 0.01 260);
   --foreground: oklch(0.98 0.005 260);
   --card: oklch(0.17 0.012 260);
@@ -82,7 +82,7 @@
   .shadow-ai { box-shadow: var(--shadow-ai); }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-  .bingebox-ai-fab {
+  .tiviya-ai-fab {
     position: fixed;
     right: max(1rem, calc((100vw - 28rem) / 2 + 1rem));
     bottom: calc(max(env(safe-area-inset-bottom), 0rem) + 5.75rem);

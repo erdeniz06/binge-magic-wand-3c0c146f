@@ -1,10 +1,10 @@
-import { TeaGlass } from "@/components/bingebox/TeaGlass";
+import { TeaGlass } from "@/components/tiviya/TeaGlass";
 import { createFileRoute, Link, notFound, useRouter } from "@tanstack/react-router";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, Loader2, Star } from "lucide-react";
 import { getTvShows, TMDB_IMAGE_BASE } from "@/lib/tmdb.functions";
-import { QuickShowSheet, UserShowChip } from "@/components/bingebox/QuickShowSheet";
+import { QuickShowSheet, UserShowChip } from "@/components/tiviya/QuickShowSheet";
 import type { ShowMeta } from "@/lib/user-shows";
 
 import { formatVotes, tvTitle } from "@/lib/format";
@@ -23,13 +23,13 @@ export const Route = createFileRoute("/_authenticated/series/$category")({
   },
   head: ({ params }) => {
     const cat = resolveTmdbCategory(params.category);
-    const title = cat ? `${cat.title} — BingeBox` : "BingeBox";
+    const title = cat ? `${cat.title} — TiViya` : "TiViya";
     return {
       meta: [
         { title },
-        { name: "description", content: cat?.title ?? "Browse TV series on BingeBox" },
+        { name: "description", content: cat?.title ?? "Browse TV series on TiViya" },
         { property: "og:title", content: title },
-        { property: "og:description", content: cat?.title ?? "Browse TV series on BingeBox" },
+        { property: "og:description", content: cat?.title ?? "Browse TV series on TiViya" },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
       ],

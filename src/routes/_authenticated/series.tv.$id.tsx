@@ -1,4 +1,4 @@
-import { TeaGlass } from "@/components/bingebox/TeaGlass";
+import { TeaGlass } from "@/components/tiviya/TeaGlass";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -6,8 +6,8 @@ import { ChevronLeft, Loader2, Play, Star, X } from "lucide-react";
 import { getTvShows, TMDB_IMAGE_BASE } from "@/lib/tmdb.functions";
 import { tvTitle } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { ShowTracking } from "@/components/bingebox/ShowTracking";
-import { ReviewEditor } from "@/components/bingebox/ReviewEditor";
+import { ShowTracking } from "@/components/tiviya/ShowTracking";
+import { ReviewEditor } from "@/components/tiviya/ReviewEditor";
 
 
 
@@ -21,10 +21,10 @@ function getUserLanguage() {
 export const Route = createFileRoute("/_authenticated/series/tv/$id")({
   head: () => ({
     meta: [
-      { title: "Series — BingeBox" },
-      { name: "description", content: "TV series details on BingeBox" },
-      { property: "og:title", content: "Series — BingeBox" },
-      { property: "og:description", content: "Explore TV series details, ratings and reviews on BingeBox." },
+      { title: "Series — TiViya" },
+      { name: "description", content: "TV series details on TiViya" },
+      { property: "og:title", content: "Series — TiViya" },
+      { property: "og:description", content: "Explore TV series details, ratings and reviews on TiViya." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

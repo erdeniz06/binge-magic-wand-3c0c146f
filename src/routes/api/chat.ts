@@ -3,7 +3,7 @@ import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { createClient } from "@supabase/supabase-js";
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 
-const SYSTEM = `You are the BingeBox AI assistant — a friendly, taste-driven TV expert.
+const SYSTEM = `You are the TiViya AI assistant — a friendly, taste-driven TV expert.
 You know the user's watch history, watchlist, ratings, favorite genres and countries.
 Give concise, personalized TV series recommendations and answer entertainment questions.
 Reply in the user's language (Turkish or English). Use markdown. Never spoil plots.`;

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { QuickShowSheet, UserShowChip } from "@/components/bingebox/QuickShowSheet";
+import { QuickShowSheet, UserShowChip } from "@/components/tiviya/QuickShowSheet";
 import type { ShowMeta } from "@/lib/user-shows";
 import { getTmdbRatings } from "@/lib/tmdb-ratings.functions";
 
@@ -11,7 +11,7 @@ import { CURATED_LISTS } from "@/lib/curated-lists";
 import { TMDB_IMAGE_BASE } from "@/lib/tmdb.functions";
 import { formatVotes } from "@/lib/format";
 import { useWatchProviders } from "@/lib/use-watch-providers";
-import { ProviderBadge } from "@/components/bingebox/PosterRow";
+import { ProviderBadge } from "@/components/tiviya/PosterRow";
 
 
 export const Route = createFileRoute("/_authenticated/series/curated/$list")({
@@ -20,18 +20,18 @@ export const Route = createFileRoute("/_authenticated/series/curated/$list")({
   },
   head: ({ params }) => {
     const meta = CURATED_LISTS[params.list];
-    const title = meta ? `${meta.title} — BingeBox` : "BingeBox";
+    const title = meta ? `${meta.title} — TiViya` : "TiViya";
     return {
       meta: [
         { title },
         {
           name: "description",
-          content: meta ? `${meta.title} curated collection on BingeBox.` : "BingeBox curated list",
+          content: meta ? `${meta.title} curated collection on TiViya.` : "TiViya curated list",
         },
         { property: "og:title", content: title },
         {
           property: "og:description",
-          content: meta ? `${meta.title} curated collection on BingeBox.` : "BingeBox curated list",
+          content: meta ? `${meta.title} curated collection on TiViya.` : "TiViya curated list",
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },

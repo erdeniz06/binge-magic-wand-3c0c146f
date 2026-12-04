@@ -14,11 +14,11 @@ const poster = (seed: string, w = 400, h = 600) =>
   `https://picsum.photos/seed/${encodeURIComponent(seed)}/${w}/${h}`;
 
 export const popularThisWeek: Show[] = [
-  { id: "from", title: "From", year: 2022, poster: poster("from-bingebox") },
-  { id: "off-campus", title: "Off Campus", year: 2024, poster: poster("offcampus-bingebox") },
-  { id: "law-svu", title: "Law & Order: SVU", year: 1999, poster: poster("lawandorder-bingebox") },
-  { id: "severance", title: "Severance", year: 2022, poster: poster("severance-bingebox") },
-  { id: "shogun", title: "Shōgun", year: 2024, poster: poster("shogun-bingebox") },
+  { id: "from", title: "From", year: 2022, poster: poster("from-tiviya") },
+  { id: "off-campus", title: "Off Campus", year: 2024, poster: poster("offcampus-tiviya") },
+  { id: "law-svu", title: "Law & Order: SVU", year: 1999, poster: poster("lawandorder-tiviya") },
+  { id: "severance", title: "Severance", year: 2022, poster: poster("severance-tiviya") },
+  { id: "shogun", title: "Shōgun", year: 2024, poster: poster("shogun-tiviya") },
 ];
 
 export const friendsWatching: Show[] = [
@@ -112,10 +112,10 @@ export const myLists: ShowList[] = [
 ];
 
 export const curatedLists: ShowList[] = [
-  { id: "c1", title: "100 Greatest Shows", count: 100, cover: poster("list-100"), author: "BingeBox" },
-  { id: "c2", title: "Top 20 Turkish Series (IMDb)", count: 20, cover: poster("list-25tr"), author: "BingeBox" },
+  { id: "c1", title: "100 Greatest Shows", count: 100, cover: poster("list-100"), author: "TiViya" },
+  { id: "c2", title: "Top 20 Turkish Series (IMDb)", count: 20, cover: poster("list-25tr"), author: "TiViya" },
   { id: "c3", title: "Korean Wave", count: 30, cover: poster("list-kw"), author: "Deniz" },
-  { id: "c4", title: "BingeBox Top 250 Series", count: 250, cover: poster("list-250"), author: "BingeBox" },
+  { id: "c4", title: "TiViya Top 250 Series", count: 250, cover: poster("list-250"), author: "TiViya" },
 ];
 
 export const genres = ["Drama","Comedy","Thriller","Romance","Sci-Fi","Crime","Horror","Documentary","Animation"];

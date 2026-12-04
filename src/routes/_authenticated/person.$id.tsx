@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ChevronLeft, Loader2, MapPin, Cake } from "lucide-react";
 import { getTvShows } from "@/lib/tmdb.functions";
 import { getPersonRatings, setPersonRating, OVERALL } from "@/lib/person-ratings";
-import { PersonRatingStars } from "@/components/bingebox/PersonRatingStars";
+import { PersonRatingStars } from "@/components/tiviya/PersonRatingStars";
 import { toast } from "sonner";
 
 const PROFILE_IMG = "https://image.tmdb.org/t/p/w300";
@@ -44,9 +44,9 @@ const CREW_JOBS = new Set(["Creator", "Executive Producer", "Writer", "Director"
 export const Route = createFileRoute("/_authenticated/person/$id")({
   head: () => ({
     meta: [
-      { title: "Person — BingeBox" },
+      { title: "Person — TiViya" },
       { name: "description", content: "Actor and creator profile, shows and biography." },
-      { property: "og:title", content: "Person — BingeBox" },
+      { property: "og:title", content: "Person — TiViya" },
       { property: "og:description", content: "Actor and creator profile, shows and biography." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

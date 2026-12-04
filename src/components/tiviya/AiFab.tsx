@@ -4,8 +4,8 @@ export function AiFab({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      aria-label="BingeBox AI"
-      className="bingebox-ai-fab group"
+      aria-label="TiViya AI"
+      className="tiviya-ai-fab group"
     >
       <span className="absolute inset-0 rounded-full bg-ai-gradient blur-xl opacity-70 group-hover:opacity-90 transition" />
       <span className="relative flex items-center justify-center w-14 h-14 rounded-full bg-ai-gradient shadow-ai ring-1 ring-white/20 active:scale-95 transition">

@@ -9,6 +9,7 @@ import ReactMarkdown from "react-markdown";
 import { supabase } from "@/integrations/supabase/client";
 import { useServerFn } from "@tanstack/react-start";
 import { clearAiHistory, loadAiHistory } from "@/lib/ai-history.functions";
+import { Wordmark } from "./Wordmark";
 import { toast } from "sonner";
 
 const STARTERS = [
@@ -41,7 +42,7 @@ export function AiChatSheet({ open, onOpenChange }: { open: boolean; onOpenChang
             <div className="w-8 h-8 rounded-xl bg-ai-gradient shadow-ai flex items-center justify-center">
               <Wand2 className="w-4 h-4 text-white" />
             </div>
-            BingeBox AI
+            <Wordmark className="text-base" /> AI
           </SheetTitle>
           <Button
             variant="ghost"
@@ -51,7 +52,7 @@ export function AiChatSheet({ open, onOpenChange }: { open: boolean; onOpenChang
               await clearFn();
               setReady(false);
               setInitial([]);
-              toast.success("Sohbet temizlendi");
+              toast.success("Chat cleared");
             }}
           >
             <Trash2 className="w-4 h-4" />
@@ -68,7 +69,7 @@ function ChatBody({ initialMessages }: { initialMessages: UIMessage[] }) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const { messages, sendMessage, status } = useChat({
-    id: "bingebox-ai",
+    id: "tiviya-ai",
     messages: initialMessages,
     transport: new DefaultChatTransport({
       api: "/api/chat",
@@ -175,7 +176,7 @@ function ChatBody({ initialMessages }: { initialMessages: UIMessage[] }) {
                 submit(input);
               }
             }}
-            placeholder="BingeBox AI'ya sor…"
+            placeholder="Ask TiViya AI…"
             rows={1}
             className="resize-none min-h-[44px] max-h-32 bg-card border-border"
             autoFocus

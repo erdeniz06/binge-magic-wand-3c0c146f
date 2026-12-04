@@ -7,7 +7,8 @@ import { BingeWatchScreen } from "./BingeWatchScreen";
 import { ListsScreen } from "./ListsScreen";
 import { JournalScreen } from "./JournalScreen";
 import { NewsScreen } from "./NewsScreen";
-import type { Show } from "@/lib/bingebox-data";
+import { Wordmark } from "./Wordmark";
+import type { Show } from "@/lib/tiviya-data";
 import { getTvShows, TMDB_IMAGE_BASE } from "@/lib/tmdb.functions";
 import { TMDB_CATEGORIES, TOP_RATED_PARAMS } from "@/lib/tmdb-categories";
 import { useUserCountry } from "@/lib/use-user-country";
@@ -155,7 +156,9 @@ export function HomeScreen() {
           ) : (
             <span className="w-12" aria-hidden="true" />
           )}
-          <h1 className="text-2xl font-bold tracking-tight pt-1">BingeBox</h1>
+          <h1 className="text-2xl pt-1">
+            <Wordmark />
+          </h1>
           <Link
             to="/series/$category"
             params={{ category: "100-greatest-shows" }}

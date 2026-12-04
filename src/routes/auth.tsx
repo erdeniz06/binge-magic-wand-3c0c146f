@@ -8,14 +8,15 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Sparkles } from "lucide-react";
 import { COUNTRIES, guessCountry } from "@/lib/countries";
+import { Wordmark } from "@/components/tiviya/Wordmark";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in · BingeBox" },
-      { name: "description", content: "Sign in to BingeBox — track, discover and discuss TV series." },
-      { property: "og:title", content: "Sign in · BingeBox" },
-      { property: "og:description", content: "Sign in to BingeBox — track, discover and discuss TV series." },
+      { title: "Sign in · TiViya" },
+      { name: "description", content: "Sign in to TiViya — track, discover and discuss TV series." },
+      { property: "og:title", content: "Sign in · TiViya" },
+      { property: "og:description", content: "Sign in to TiViya — track, discover and discuss TV series." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -36,9 +37,15 @@ function AuthPage() {
   const [needsCountry, setNeedsCountry] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("bingebox-remember-email");
+    const saved =
+      localStorage.getItem("tiviya-remember-email") ??
+      localStorage.getItem("bingebox-remember-email");
     if (saved) setEmail(saved);
-    else if (localStorage.getItem("bingebox-remember-off")) setRemember(false);
+    else if (
+      localStorage.getItem("tiviya-remember-off") ??
+      localStorage.getItem("bingebox-remember-off")
+    )
+      setRemember(false);
     supabase.auth.getSession().then(async ({ data }) => {
       if (!data.session) return;
       const { data: profile } = await supabase
@@ -65,7 +72,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
         await saveCountry(country);
-        toast.success("Account created. Welcome to BingeBox.");
+        toast.success("Account created. Welcome to TiViya.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -84,11 +91,11 @@ function AuthPage() {
         }
       }
       if (remember) {
-        localStorage.setItem("bingebox-remember-email", email);
-        localStorage.removeItem("bingebox-remember-off");
+        localStorage.setItem("tiviya-remember-email", email);
+        localStorage.removeItem("tiviya-remember-off");
       } else {
-        localStorage.removeItem("bingebox-remember-email");
-        localStorage.setItem("bingebox-remember-off", "1");
+        localStorage.removeItem("tiviya-remember-email");
+        localStorage.setItem("tiviya-remember-off", "1");
       }
       navigate({ to: "/" });
     } catch (err) {
@@ -159,7 +166,9 @@ function AuthPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-ai-gradient shadow-ai">
             <Sparkles className="w-7 h-7 text-white" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">BingeBox</h1>
+          <h1 className="text-3xl">
+            <Wordmark />
+          </h1>
           <p className="text-sm text-muted-foreground">Track, discover and discuss TV series.</p>
         </div>
 
@@ -191,7 +200,7 @@ function AuthPage() {
         </form>
 
         <p className="text-center text-sm text-muted-foreground">
-          {mode === "signin" ? "New to BingeBox?" : "Already have an account?"}{" "}
+          {mode === "signin" ? "New to TiViya?" : "Already have an account?"}{" "}
           <button onClick={() => setMode(mode === "signin" ? "signup" : "signin")} className="text-foreground underline underline-offset-4">
             {mode === "signin" ? "Sign up" : "Sign in"}
           </button>

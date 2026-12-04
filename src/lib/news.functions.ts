@@ -50,7 +50,7 @@ export const getTvNews = createServerFn({ method: "GET" }).handler(async (): Pro
     FEEDS.map(async (feed) => {
       try {
         const res = await fetch(feed.url, {
-          headers: { accept: "application/rss+xml, application/xml, text/xml", "user-agent": "BingeBox/1.0" },
+          headers: { accept: "application/rss+xml, application/xml, text/xml", "user-agent": "TiViya/1.0" },
         });
         if (!res.ok) return;
         const xml = await res.text();
