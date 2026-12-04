@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -18,21 +18,22 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          message: Json
+          message: NonNullable<Json>
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          message: Json
+          message: NonNullable<Json>
           role: string
           user_id: string
         }
         Update: {
           created_at?: string
           id?: string
-          message?: Json
+          message?: NonNullable<Json>
           role?: string
           user_id?: string
         }
@@ -51,6 +52,7 @@ export type Database = {
           vote_average: number | null
           vote_count: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -87,6 +89,7 @@ export type Database = {
           updated_at: string
           votes: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           imdb_id: string
@@ -118,6 +121,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -150,6 +154,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           created_at?: string
@@ -174,19 +179,20 @@ export type Database = {
         Row: {
           cache_key: string
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: string
         }
+        ComputedFields: never
         Insert: {
           cache_key: string
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           id?: string
         }
         Update: {
           cache_key?: string
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: string
         }
         Relationships: []
@@ -215,6 +221,7 @@ export type Database = {
           watched_from: number | null
           watched_to: number | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
