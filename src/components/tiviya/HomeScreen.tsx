@@ -156,7 +156,7 @@ export function HomeScreen() {
           ) : (
             <span className="w-12" aria-hidden="true" />
           )}
-          <h1 className="text-2xl pt-1">
+          <h1 className="text-4xl pt-1 sm:text-5xl">
             <Wordmark />
           </h1>
           <Link

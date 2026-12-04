@@ -42,7 +42,7 @@ export function AiChatSheet({ open, onOpenChange }: { open: boolean; onOpenChang
             <div className="w-8 h-8 rounded-xl bg-ai-gradient shadow-ai flex items-center justify-center">
               <Wand2 className="w-4 h-4 text-white" />
             </div>
-            <Wordmark className="text-base" /> AI
+            <Wordmark className="text-xl" swash={false} /> AI
           </SheetTitle>
           <Button
             variant="ghost"

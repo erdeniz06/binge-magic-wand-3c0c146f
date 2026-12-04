@@ -166,7 +166,7 @@ function AuthPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-ai-gradient shadow-ai">
             <Sparkles className="w-7 h-7 text-white" />
           </div>
-          <h1 className="text-3xl">
+          <h1 className="text-5xl sm:text-6xl">
             <Wordmark />
           </h1>
           <p className="text-sm text-muted-foreground">Track, discover and discuss TV series.</p>

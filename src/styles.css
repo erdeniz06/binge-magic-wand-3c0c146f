@@ -33,6 +33,7 @@
   --color-classic: var(--classic);
   --color-heart: var(--heart);
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: "Fraunces", "Playfair Display", ui-serif, Georgia, serif;
 }
 
 :root {
