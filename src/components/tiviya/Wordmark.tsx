@@ -21,9 +21,9 @@ export function Wordmark({
         className,
       )}
     >
-      <span className="text-gold">T</span>
+      <span className="text-gold inline-block text-[1.18em] leading-[0.86] -mr-[0.015em]">T</span>
       <span>i</span>
-      <span className="text-gold">V</span>
+      <span className="text-gold inline-block text-[1.18em] leading-[0.86] -mr-[0.015em]">V</span>
       <span>iya</span>
       {swash && (
         <svg
