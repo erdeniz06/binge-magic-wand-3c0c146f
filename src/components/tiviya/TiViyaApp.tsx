@@ -6,6 +6,7 @@ import { ProfileScreen } from "@/components/tiviya/ProfileScreen";
 import { BottomNav, type Tab } from "@/components/tiviya/BottomNav";
 import { AiFab } from "@/components/tiviya/AiFab";
 import { AiChatSheet } from "@/components/tiviya/AiChatSheet";
+import { WelcomeTour } from "@/components/tiviya/WelcomeTour";
 import { LogActivityDialog } from "@/components/tiviya/LogActivityDialog";
 
 export default function TiViyaApp() {
@@ -22,6 +23,7 @@ export default function TiViyaApp() {
       <BottomNav active={tab} onChange={setTab} onPlus={() => setLog(true)} />
       <AiChatSheet open={ai} onOpenChange={setAi} />
       <LogActivityDialog open={log} onOpenChange={setLog} />
+      <WelcomeTour />
     </div>
   );
 }
