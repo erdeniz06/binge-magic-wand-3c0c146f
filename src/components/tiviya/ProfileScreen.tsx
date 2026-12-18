@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 import {
+  isInProfileAll,
   isRecentWatch,
   progressLabel,
   setFavoriteOrder,
@@ -127,7 +128,7 @@ export function ProfileScreen() {
   const byStatus = useMemo(() => {
     const rows = shows ?? [];
     return {
-      all: rows,
+      all: rows.filter(isInProfileAll),
       watched: rows.filter((r) => r.status === "watched"),
       watching: rows.filter((r) => r.status === "watching"),
       partly_watched: rows.filter((r) => r.status === "partly_watched"),

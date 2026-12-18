@@ -41,6 +41,12 @@ const SELECT =
 
 export const USER_SHOWS_KEY = ["user_shows"] as const;
 
+/** Profile All contains started/completed shows, never a future watch list. */
+export function isInProfileAll(show: Pick<UserShow, "status">): boolean {
+  return show.status === "watched" || show.status === "watching" ||
+    show.status === "partly_watched" || show.status === "dropped";
+}
+
 export function useUserShows() {
   return useQuery({
     queryKey: USER_SHOWS_KEY,

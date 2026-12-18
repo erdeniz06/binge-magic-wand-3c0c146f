@@ -17,10 +17,19 @@ mock.module("@/integrations/supabase/client", () => ({ supabase: {
     }),
   }),
 } }));
-const { assignShowCategory, setFavorite, setFavoriteOrder, sortFavorites } = await import("./user-shows");
+const { assignShowCategory, setFavorite, setFavoriteOrder, sortFavorites, isInProfileAll } = await import("./user-shows");
 import type { UserShow } from "./user-shows";
 const meta = { tmdb_id: 1396, title: "Breaking Bad", poster_path: "/poster.jpg", total_episodes: 62 };
 beforeEach(() => { previous = null; written = {}; rankWrites = []; });
+
+describe("profile All", () => {
+  test("excludes Watchlist and planned shows while including every started watch status", () => {
+    const statuses = ["watched", "watching", "partly_watched", "dropped", "watchlist", "plan_to_watch"];
+    expect(statuses.filter((status) => isInProfileAll({ status }))).toEqual([
+      "watched", "watching", "partly_watched", "dropped",
+    ]);
+  });
+});
 
 describe("profile category assignment", () => {
   test("moves Watchlist to Watching using the same unique show entry", async () => {
