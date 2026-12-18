@@ -24,9 +24,10 @@ import {
 const DEFAULT_RUNTIME = 45;
 const TMDB_IMG = "https://image.tmdb.org/t/p/w200";
 
-type StatusTab = ProfileShowStatus;
+type StatusTab = ProfileShowStatus | "all";
 
 const tabs: { id: StatusTab; label: string }[] = [
+  { id: "all", label: "All" },
   { id: "watched", label: "Watched" },
   { id: "watching", label: "Watching" },
   { id: "partly_watched", label: "Partly" },
@@ -41,7 +42,7 @@ export function ProfileScreen() {
   const { data: shows } = useUserShows();
   const invalidate = useInvalidateUserShows();
   const [tab, setTab] = useState<StatusTab>("watched");
-  const [addingTo, setAddingTo] = useState<StatusTab | null>(null);
+  const [addingTo, setAddingTo] = useState<ProfileShowStatus | null>(null);
   const [reordering, setReordering] = useState(false);
 
   useEffect(() => {
@@ -126,6 +127,7 @@ export function ProfileScreen() {
   const byStatus = useMemo(() => {
     const rows = shows ?? [];
     return {
+      all: rows,
       watched: rows.filter((r) => r.status === "watched"),
       watching: rows.filter((r) => r.status === "watching"),
       partly_watched: rows.filter((r) => r.status === "partly_watched"),
@@ -250,7 +252,7 @@ export function ProfileScreen() {
       )}
 
       <section className="space-y-3">
-        <div className="grid grid-cols-4 gap-1 rounded-lg bg-secondary p-1">
+        <div className="grid grid-cols-5 gap-1 rounded-lg bg-secondary p-1">
           {tabs.map((t) => (
             <div
               key={t.id}
@@ -262,9 +264,9 @@ export function ProfileScreen() {
               <Button variant="ghost" onClick={() => setTab(t.id)} aria-pressed={tab === t.id} className="w-full h-8 px-0 text-[11px] gap-1">
                 {t.label}<span className="text-muted-foreground">{byStatus[t.id].length}</span>
               </Button>
-              <Button variant="ghost" size="icon" className="h-7 w-7 mb-1" aria-label={`Add to ${t.label}`} title={`Add to ${t.label}`} onClick={() => { setTab(t.id); setAddingTo(t.id); }}>
+              {t.id !== "all" && <Button variant="ghost" size="icon" className="h-7 w-7 mb-1" aria-label={`Add to ${t.label}`} title={`Add to ${t.label}`} onClick={() => { setTab(t.id); if (t.id !== "all") setAddingTo(t.id); }}>
                 <Plus className="h-3.5 w-3.5" />
-              </Button>
+              </Button>}
             </div>
           ))}
         </div>

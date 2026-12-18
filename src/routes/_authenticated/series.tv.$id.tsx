@@ -1,8 +1,7 @@
 import { TeaGlass } from "@/components/tiviya/TeaGlass";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { ChevronLeft, Loader2, Play, Star, X } from "lucide-react";
+import { ChevronLeft, Loader2, Star } from "lucide-react";
 import { getTvShows, TMDB_IMAGE_BASE } from "@/lib/tmdb.functions";
 import { tvTitle } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -59,14 +58,7 @@ type Credits = {
   }[];
 };
 
-type Videos = {
-  results: {
-    key: string;
-    site: string;
-    type: string;
-    name: string;
-  }[];
-};
+
 
 type Reviews = {
   results: {
@@ -162,7 +154,6 @@ function SeriesDetailPage() {
   const { id } = Route.useParams();
   const language = getUserLanguage();
   const router = useRouter();
-  const [trailerOpen, setTrailerOpen] = useState(false);
 
   const detailQ = useQuery({
     queryKey: ["tmdb", "tv", id, language],
@@ -182,22 +173,6 @@ function SeriesDetailPage() {
     staleTime: 1000 * 60 * 30,
   });
 
-  // Videos: always request en-US and allow every video language, otherwise
-  // localised requests (e.g. tr-TR) come back with an empty results array.
-  const videosQ = useQuery({
-    queryKey: ["tmdb", "tv", id, "videos"],
-    queryFn: () =>
-      getTvShows({
-        data: {
-          endpoint: `/tv/${id}/videos`,
-          language: "en-US",
-          params: { include_video_language: "en,null" },
-        },
-      }) as Promise<unknown>,
-    staleTime: 1000 * 60 * 30,
-  });
-
-
   const reviewsQ = useQuery({
     queryKey: ["tmdb", "tv", id, "reviews", language],
     queryFn: () =>
@@ -209,15 +184,7 @@ function SeriesDetailPage() {
 
   const detail = detailQ.data as TvDetail | undefined;
   const credits = creditsQ.data as Credits | undefined;
-  const videos = videosQ.data as Videos | undefined;
   const reviews = (reviewsQ.data as Reviews | undefined)?.results ?? [];
-
-  const youtube = (videos?.results ?? []).filter((v) => v.site === "YouTube" && v.key);
-  const trailer =
-    youtube.find((v) => v.type === "Trailer") ??
-    youtube.find((v) => v.type === "Teaser") ??
-    youtube[0];
-
 
   const cast = credits?.cast?.slice(0, 8) ?? [];
 
@@ -260,15 +227,6 @@ function SeriesDetailPage() {
               score={detail.vote_average ?? 0}
               className="absolute left-3 top-3 shadow-lg"
             />
-            {trailer && (
-              <button
-                onClick={() => setTrailerOpen(true)}
-                className="absolute bottom-3 right-3 flex items-center gap-2 rounded-full bg-foreground text-background px-4 py-2 text-sm font-semibold shadow-lg"
-              >
-                <Play className="w-4 h-4 fill-current" />
-                Trailer
-              </button>
-            )}
           </div>
 
           <div className="px-4 -mt-10 relative flex gap-3">
@@ -425,31 +383,7 @@ function SeriesDetailPage() {
         </>
       )}
 
-      {trailerOpen && trailer && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
-          onClick={() => setTrailerOpen(false)}
-        >
-          <button
-            onClick={() => setTrailerOpen(false)}
-            className="absolute top-4 right-4 p-2 rounded-full bg-background/20 text-white"
-          >
-            <X className="w-5 h-5" />
-          </button>
-          <div
-            className="w-full max-w-3xl aspect-video"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <iframe
-              src={`https://www.youtube.com/embed/${trailer.key}?autoplay=1`}
-              title={trailer.name}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="w-full h-full rounded-lg"
-            />
-          </div>
-        </div>
-      )}
+
     </div>
   );
 }
