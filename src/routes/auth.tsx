@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import { Sparkles } from "lucide-react";
+import { AppIcon } from "@/components/tiviya/AppIcon";
 import { COUNTRIES, guessCountry } from "@/lib/countries";
 import { Wordmark } from "@/components/tiviya/Wordmark";
 
@@ -163,8 +163,8 @@ function AuthPage() {
     <div className="min-h-screen flex items-center justify-center p-6 bg-background">
       <div className="w-full max-w-sm space-y-8">
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-ai-gradient shadow-ai">
-            <Sparkles className="w-7 h-7 text-white" />
+          <div className="inline-flex items-center justify-center">
+            <AppIcon className="w-16 h-16" />
           </div>
           <h1 className="text-5xl sm:text-6xl">
             <Wordmark />

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Wordmark } from "@/components/tiviya/Wordmark";
+import { AppIcon } from "@/components/tiviya/AppIcon";
 import { Button } from "@/components/ui/button";
 
 const TiViyaApp = lazy(() => import("@/components/tiviya/TiViyaApp"));
@@ -53,6 +54,7 @@ function Landing() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <section className="mx-auto max-w-3xl px-6 pt-20 pb-14 text-center">
+        <AppIcon className="mx-auto mb-6 h-20 w-20" />
         <h1 className="text-6xl sm:text-7xl"><Wordmark /></h1>
         <p className="mt-6 text-2xl sm:text-3xl font-semibold tracking-tight">
           Your TV life, in one place.
